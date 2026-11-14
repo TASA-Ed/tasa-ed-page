@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
-  import type { Link, NavItem } from "$lib";
-  import { isExternalLink, isNavGroup } from "$lib/utils";
+  import type { Link, NavItem } from "#lib";
+  import { isExternalLink, isNavGroup } from "#lib/utils.ts";
   import ChartNoAxesGantt from "@lucide/svelte/icons/chart-no-axes-gantt";
   import { fade, slide } from "svelte/transition";
 
@@ -92,7 +92,7 @@
   }
 
   function getLinkHref(link: Link): string {
-    return isExternalLink(link.href) ? link.href : resolve(`/${link.href}`);
+    return isExternalLink(link.href) ? link.href : resolve(link.href);
   }
 </script>
 

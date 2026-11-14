@@ -7,7 +7,7 @@
   import File from "@lucide/svelte/icons/file";
   import FileDigit from "@lucide/svelte/icons/file-digit";
   import SiGithub from '@icons-pack/svelte-simple-icons/icons/SiGithub';
-  import type { DownloadGroup } from "$lib";
+  import type { DownloadGroup } from "#lib";
 
   const groups: DownloadGroup[] = [
     {

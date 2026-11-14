@@ -1,4 +1,4 @@
-import type { NavGroup, NavItem } from "$lib";
+import type { NavGroup, NavItem } from "#lib";
 
 export function isExternalLink(href: string): boolean {
   return href.startsWith("http://") || href.startsWith("https://") || href.startsWith("//");

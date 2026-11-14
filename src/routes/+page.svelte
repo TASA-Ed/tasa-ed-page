@@ -4,8 +4,8 @@
   import Mail from "@lucide/svelte/icons/mail";
   import SiGithub from '@icons-pack/svelte-simple-icons/icons/SiGithub';
   import SiQq from '@icons-pack/svelte-simple-icons/icons/SiQq';
-  import type { Project, SocialLink } from "$lib";
-  import { isExternalLink } from "$lib/utils";
+  import type { Project, SocialLink } from "#lib";
+  import { isExternalLink } from "#lib/utils.ts";
 
   const email = "studio@tasaed.top";
 

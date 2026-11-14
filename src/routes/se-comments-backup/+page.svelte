@@ -10,10 +10,10 @@
 
 <script lang="ts">
   import { onMount } from "svelte";
-  import Reply from "$lib/jsons/reply.json";
-  import Comments from "$lib/jsons/comments.json";
-  import type { Comment } from "$lib";
-  import { getBrowserKernelVersion, getOS } from "$lib/utils";
+  import Reply from "#lib/jsons/reply.json";
+  import Comments from "#lib/jsons/comments.json";
+  import type { Comment } from "#lib";
+  import { getBrowserKernelVersion, getOS } from "#lib/utils.ts";
 
   // ── State ──────────────────────────────────────────────
   let comments = $state<Comment[]>([]);

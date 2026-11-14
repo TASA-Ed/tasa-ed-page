@@ -1,8 +1,8 @@
 <script lang="ts">
   import "./layout.css";
-  import favicon from "/static/assets/tasaed.svg";
-  import SiteFooter from "$lib/components/SiteFooter.svelte";
-  import SiteHeader from "$lib/components/SiteHeader.svelte";
+  import { asset } from "$app/paths";
+  import SiteFooter from "#lib/components/SiteFooter.svelte";
+  import SiteHeader from "#lib/components/SiteHeader.svelte";
   import { onNavigate } from '$app/navigation';
 
   onNavigate((navigation) => {
@@ -20,7 +20,7 @@
 </script>
 
 <svelte:head>
-  <link rel="icon" href={favicon} />
+  <link rel="icon" href={asset("assets/tasaed.svg")} />
 </svelte:head>
 
 <div class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">

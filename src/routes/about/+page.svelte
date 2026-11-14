@@ -1,7 +1,7 @@
 <script lang="ts">
   import { asset, resolve } from "$app/paths";
   import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
-  import type { Member } from "$lib";
+  import type { Member } from "#lib";
   import SiGithub from "@icons-pack/svelte-simple-icons/icons/SiGithub";
 
   const title = "关于我们 - TASA-Ed 工作室";
@@ -11,14 +11,14 @@
       name: "德二吹风机",
       handle: "ccD2s",
       role: "工作室的创立者。",
-      avatar: asset("/assets/ccd2s.avif"),
+      avatar: asset("assets/ccd2s.avif"),
       href: "https://github.com/ccd2s"
     },
     {
       name: "DenSonet",
       handle: "DenSonet",
       role: "德二吹风机的好友。",
-      avatar: asset("/assets/densonet.avif"),
+      avatar: asset("assets/densonet.avif"),
       href: "https://github.com/DenSonet"
     }
   ];
@@ -34,7 +34,7 @@
 <section aria-labelledby="studio-title" class="mx-auto max-w-6xl px-6 pb-20 pt-12 md:pb-28 md:pt-20">
   <div class="flex flex-col items-center gap-8 text-center">
     <div class="flex h-32 w-32 shrink-0 items-center justify-center rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 md:h-40 md:w-40 md:p-8">
-      <img src={asset("/assets/tasaed.svg")} alt="TASA-Ed 工作室 logo" width="128" height="128" class="h-full w-full" fetchpriority="high" />
+      <img src={asset("assets/tasaed.svg")} alt="TASA-Ed 工作室 logo" width="128" height="128" class="h-full w-full" fetchpriority="high" />
     </div>
     <div class="space-y-5">
       <p class="text-xs font-semibold tracking-[0.3em] text-slate-500 dark:text-slate-400">关于我们</p>
