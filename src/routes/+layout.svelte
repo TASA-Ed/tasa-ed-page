@@ -23,8 +23,8 @@
   <link rel="icon" href={asset("assets/tasaed.svg")} />
 </svelte:head>
 
-<div class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+<div class="min-h-screen bg-white text-zinc-950 dark:bg-slate-950 dark:text-slate-100">
   <SiteHeader />
-  <main class="pt-24">{@render children()}</main>
+  <main class="pt-(--header-height)">{@render children()}</main>
   <SiteFooter />
 </div>

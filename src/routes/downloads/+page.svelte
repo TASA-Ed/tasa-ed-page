@@ -199,81 +199,42 @@
   <meta property="og:description" content={desc} />
 </svelte:head>
 
-<section class="mx-auto flex max-w-6xl flex-col gap-6 px-6 pb-10 pt-16">
-  <div class="space-y-4">
-    <h1 class="text-4xl font-semibold leading-tight md:text-5xl">下载中心</h1>
-    <p class="max-w-2xl text-base text-slate-600 dark:text-slate-300">获取我们的项目和工具</p>
-  </div>
-</section>
-
-<section class="mx-auto max-w-6xl space-y-10 px-6 pb-24">
+<div class="site-frame page-sections">
+  <header class="hero">
+    <h1>下载<span>中心</span></h1>
+    <p class="hero-intro">获取我们的项目和工具</p>
+  </header>
   {#each groups as group (group.id)}
-    <div class="space-y-4">
-      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-        <h2 class="text-2xl font-semibold text-slate-900 dark:text-white md:text-3xl">
-          {group.title}
-        </h2>
-      </div>
-      <hr class="border-t border-slate-200/60 dark:border-slate-700/60" />
-
-      <div class="grid gap-4">
+    <section aria-labelledby={group.id}>
+      <div class="section-heading"><h2 id={group.id}>{group.title}</h2></div>
+      <ul class="divide-y divide-zinc-200 dark:divide-slate-800">
         {#each group.items as item (item.id)}
-          <div
-            class="flex flex-col gap-4 rounded-3xl border border-slate-200/70 bg-white/80 p-5 shadow-sm dark:border-slate-800/70 dark:bg-slate-900/60 md:flex-row md:items-center md:justify-between hover:shadow-md dark:hover:border-slate-500/70"
-          >
-            <div class="flex items-start gap-4">
-              <div
-                class="rounded-2xl border border-slate-200/80 bg-slate-50 p-3 dark:border-slate-700/70 dark:bg-slate-950/70"
-              >
-                <svelte:component
-                  this={item.icon}
-                  class="h-6 w-6 text-slate-700 dark:text-slate-200"
-                  aria-hidden="true"
-                />
-              </div>
-              <div class="space-y-2">
-                <p class="text-base font-semibold text-slate-900 dark:text-white">{item.title}</p>
-                <p class="text-sm text-slate-600 dark:text-slate-300">{item.description}</p>
+          <li class="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-5 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_18rem_auto] lg:py-10">
+            <div class="flex min-w-0 items-start gap-4 max-sm:col-span-2">
+              <svelte:component this={item.icon} class="mt-1 size-6 shrink-0 text-orange-600 dark:text-orange-400" aria-hidden="true" />
+              <div class="space-y-2 wrap-anywhere">
+                <h3 class="text-lg font-semibold">{item.title}</h3>
+                <p class="text-sm leading-6 text-zinc-600 dark:text-slate-300">{item.description}</p>
               </div>
             </div>
-
-            <div class="flex flex-col items-end gap-3 sm:flex-row sm:items-center">
-              <div
-                class="flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-slate-300"
-              >
-                <span
-                  class="flex gap-1 rounded-full border border-slate-200/80 px-3 py-1 dark:border-slate-700/80"
-                  ><Calendar
-                    class="h-4 w-4 text-slate-700 dark:text-slate-200"
-                    aria-hidden="true"
-                  />{item.date}</span
-                >
-                {#if item.size}
-                  <span
-                    class="flex gap-1 rounded-full border border-slate-200/80 px-3 py-1 dark:border-slate-700/80"
-                    ><File
-                      class="h-4 w-4 text-slate-700 dark:text-slate-200"
-                      aria-hidden="true"
-                    />{item.size}</span
-                  >
-                {/if}
-              </div>
-
-              <a
-                class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-slate-900 px-5 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:bg-slate-700 motion-reduce:transition-none dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
-                href={item.href}
-                target="_blank"
-                rel="external"
-                title={`下载 ${item.title}`}
-                aria-label={`下载 ${item.title}`}
-              >
-                下载
-                <Download class="h-4 w-4" aria-hidden="true" />
-              </a>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-zinc-600 sm:max-lg:col-start-1 lg:justify-end dark:text-slate-300">
+              <time class="flex items-center gap-2" datetime={item.date}><Calendar class="size-4" aria-hidden="true" />{item.date}</time>
+              {#if item.size}
+                <span class="flex items-center gap-2"><File class="size-4" aria-hidden="true" />{item.size}</span>
+              {/if}
             </div>
-          </div>
+            <a
+              class="action primary justify-self-end sm:max-lg:col-start-2 sm:max-lg:row-span-2 sm:max-lg:row-start-1"
+              href={item.href}
+              target="_blank"
+              rel="external noopener noreferrer"
+              aria-label={`下载 ${item.title}`}
+            >
+              下载 <Download class="size-4" aria-hidden="true" />
+            </a>
+          </li>
         {/each}
-      </div>
-    </div>
+      </ul>
+    </section>
   {/each}
-</section>
+</div>

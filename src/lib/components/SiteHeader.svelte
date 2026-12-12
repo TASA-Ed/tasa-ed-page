@@ -2,8 +2,10 @@
   import { resolve } from "$app/paths";
   import type { Link, NavItem } from "#lib";
   import { isExternalLink, isNavGroup } from "#lib/utils.ts";
-  import ChartNoAxesGantt from "@lucide/svelte/icons/chart-no-axes-gantt";
-  import { fade, slide } from "svelte/transition";
+  import ChevronDown from "@lucide/svelte/icons/chevron-down";
+  import Menu from "@lucide/svelte/icons/menu";
+  import X from "@lucide/svelte/icons/x";
+  import SiGithub from "@icons-pack/svelte-simple-icons/icons/SiGithub";
 
   const navLinks: NavItem[] = [
     {
@@ -41,54 +43,30 @@
 
   let isMenuOpen = $state(false);
   let openGroup = $state<string | null>(null);
-  let openMobileGroup = $state<string | null>(null);
-  let hoverTimer: ReturnType<typeof setTimeout> | null = null;
-
-  function toggleMenu(): void {
-    isMenuOpen = !isMenuOpen;
-    if (!isMenuOpen) openMobileGroup = null;
-  }
+  let menuButton: HTMLButtonElement;
+  let hoveredGroup: string | null = null;
 
   function closeMenu(): void {
     isMenuOpen = false;
-    openMobileGroup = null;
-  }
-
-  function handleLinkClick(): void {
-    closeMenu();
-  }
-
-  function scrollToTop(): void {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function toggleDesktopGroup(label: string): void {
-    openGroup = openGroup === label ? null : label;
-  }
-
-  function closeDesktopGroup(): void {
     openGroup = null;
+    hoveredGroup = null;
   }
 
-  function handleDesktopGroupEnter(label: string): void {
-    if (hoverTimer) clearTimeout(hoverTimer);
-    openGroup = label;
+  function previewGroup(event: PointerEvent, label: string): void {
+    if (event.pointerType !== "mouse" || isMenuOpen) return;
+    hoveredGroup = openGroup = label;
   }
 
-  function handleDesktopGroupLeave(): void {
-    hoverTimer = setTimeout(() => {
-      openGroup = null;
-    }, 150);
+  function toggleGroup(label: string): void {
+    openGroup = openGroup === label && hoveredGroup !== label ? null : label;
+    hoveredGroup = null;
   }
 
-  function handleDesktopKeydown(e: KeyboardEvent): void {
-    if (e.key === "Escape" && openGroup) {
-      openGroup = null;
-    }
-  }
-
-  function toggleMobileGroup(label: string): void {
-    openMobileGroup = openMobileGroup === label ? null : label;
+  function handleKeydown(event: KeyboardEvent): void {
+    if (event.key !== "Escape") return;
+    if (isMenuOpen) menuButton.focus();
+    else if (openGroup) document.getElementById(`nav-${openGroup}`)?.focus();
+    closeMenu();
   }
 
   function getLinkHref(link: Link): string {
@@ -96,207 +74,103 @@
   }
 </script>
 
-<header class="fixed left-4 right-4 top-4 z-50">
-  <div
-    style:view-transition-name="studio-header"
-    class="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-slate-200/70 bg-white/80 px-6 py-3 text-slate-900 shadow-sm backdrop-blur dark:border-slate-800/80 dark:bg-slate-950/70 dark:text-slate-100"
-  >
-    <!-- Logo -->
+<svelte:window onkeydown={handleKeydown} />
+
+<header
+  style:view-transition-name="studio-header"
+  class="fixed inset-x-0 top-0 z-50 h-(--header-height) border-b border-zinc-200 bg-white dark:border-slate-800 dark:bg-slate-950"
+  onfocusout={(event) => {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) closeMenu();
+  }}
+>
+  <div class="site-frame flex h-full items-center px-4 sm:px-6">
     <button
-      class="cursor-pointer text-lg font-bold items-center flex gap-2"
+      class="flex min-h-11 cursor-pointer items-center gap-2 rounded-md text-lg font-bold tracking-tight"
       title="返回顶部"
-      aria-label="返回顶部"
-      onclick={scrollToTop}
+      aria-label="TASA-Ed 工作室，返回顶部"
+      onclick={() => { closeMenu(); window.scrollTo({ top: 0 }); }}
     >
-      <img width="35px" height="35px" src="/assets/tasaed.svg" alt="Logo" loading="lazy" />
-      <span class="animate-gradient"> TASA-Ed 工作室 </span>
+      <img width="34" height="34" src="/assets/tasaed.svg" alt="" />
+      TASA-Ed 工作室
     </button>
 
-    <!-- 桌面端导航 -->
-    <nav
-      class="hidden items-center gap-6 text-sm font-medium px-4 py-2 text-slate-600 dark:text-slate-300 md:flex"
+    <button
+      bind:this={menuButton}
+      class="order-last -mr-2 grid size-11 cursor-pointer place-items-center rounded-md md:hidden"
+      onclick={() => isMenuOpen ? closeMenu() : isMenuOpen = true}
+      aria-label="切换菜单"
+      aria-controls="main-nav"
+      aria-expanded={isMenuOpen}
     >
-      {#each navLinks as item, index (index)}
+      {#if isMenuOpen}<X aria-hidden="true" />{:else}<Menu aria-hidden="true" />{/if}
+    </button>
+
+    <nav
+      id="main-nav"
+      aria-label="主导航"
+      class:hidden={!isMenuOpen}
+      class="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header-height))] overflow-y-auto border-y border-zinc-200 bg-white px-4 py-2 text-sm font-medium md:static md:ml-10 md:flex md:h-full md:max-h-none md:items-center md:gap-3 md:overflow-visible md:border-0 md:p-0 dark:border-slate-800 dark:bg-slate-950"
+    >
+      {#each navLinks as item (item.label)}
         {#if isNavGroup(item)}
-          <!-- 分组下拉菜单 -->
-          <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
           <div
-            class="relative"
-            onmouseenter={() => handleDesktopGroupEnter(item.label)}
-            onmouseleave={handleDesktopGroupLeave}
-            onkeydown={handleDesktopKeydown}
-            role="navigation"
+            role="group"
+            aria-labelledby={`nav-${item.label}`}
+            class="relative md:flex md:h-full md:items-center"
+            onpointerenter={(event) => previewGroup(event, item.label)}
+            onpointerleave={() => {
+              if (!isMenuOpen && openGroup === item.label) closeMenu();
+            }}
+            onfocusout={(event) => {
+              if (!isMenuOpen && openGroup === item.label && !event.currentTarget.contains(event.relatedTarget as Node | null)) closeMenu();
+            }}
           >
             <button
-              class="flex cursor-pointer items-center gap-1 transition-colors duration-200 hover:text-slate-900 dark:hover:text-white"
-              aria-haspopup="true"
+              id={`nav-${item.label}`}
+              class="flex min-h-11 w-full cursor-pointer items-center justify-between gap-1.5 rounded-md px-3 hover:text-orange-700 aria-expanded:text-orange-700 dark:hover:text-orange-400 dark:aria-expanded:text-orange-400"
               aria-expanded={openGroup === item.label}
-              onclick={() => toggleDesktopGroup(item.label)}
+              onclick={() => toggleGroup(item.label)}
             >
-              <ChartNoAxesGantt class="h-3.5 w-3.5 opacity-50" aria-hidden="true" />
               {item.label}
-              <svg
-                class="h-3.5 w-3.5 transition-transform duration-200"
-                class:rotate-180={openGroup === item.label}
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  fill-rule="evenodd"
-                  d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
-                  clip-rule="evenodd"
-                />
-              </svg>
+              <ChevronDown class={`size-4 motion-safe:transition-transform ${openGroup === item.label ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
-
             {#if openGroup === item.label}
-              <div
-                class="absolute left-1/2 z-20 mt-2 min-w-36 -translate-x-1/2 overflow-hidden rounded-2xl border border-slate-200/70 bg-white/95 shadow-lg backdrop-blur dark:border-slate-800/80 dark:bg-slate-950/95"
-                transition:fade={{ duration: 150 }}
-              >
+              <div class="ml-3 border-l border-zinc-200 bg-white p-1 md:absolute md:top-full md:left-0 md:ml-0 md:min-w-44 md:border dark:border-slate-800 dark:bg-slate-950">
                 {#each item.items as link (link.href)}
                   <a
-                    class="block px-4 py-2.5 text-sm font-medium text-slate-600 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
-                    aria-label={link.label}
-                    title={link.label}
+                    class="flex min-h-11 items-center rounded-md px-3 hover:bg-orange-50 dark:hover:bg-orange-950/30"
                     href={getLinkHref(link)}
-                    target={isExternalLink(link.href) ? "_blank" : undefined}
-                    rel={isExternalLink(link.href) ? "external" : undefined}
-                    onclick={closeDesktopGroup}
-                  >
-                    {link.label}
-                  </a>
+                    target={isExternalLink(link.href) ? '_blank' : undefined}
+                    rel={isExternalLink(link.href) ? 'external noopener noreferrer' : undefined}
+                    onclick={closeMenu}
+                  >{link.label}</a>
                 {/each}
               </div>
             {/if}
           </div>
         {:else}
-          <!-- 普通链接 -->
           <a
-            class="cursor-pointer transition-colors duration-200 hover:text-slate-900 dark:hover:text-white"
-            aria-label={item.label}
-            title={item.label}
+            class="flex min-h-11 items-center rounded-md px-3 hover:bg-orange-50 dark:hover:bg-orange-950/30"
             href={getLinkHref(item)}
-            target={isExternalLink(item.href) ? "_blank" : undefined}
-            rel={isExternalLink(item.href) ? "external" : undefined}
-          >
-            {item.label}
-          </a>
+            target={isExternalLink(item.href) ? '_blank' : undefined}
+            rel={isExternalLink(item.href) ? 'external noopener noreferrer' : undefined}
+            onclick={closeMenu}
+          >{item.label}</a>
         {/if}
       {/each}
     </nav>
-
-    <!-- 移动端汉堡菜单按钮 -->
-    <button
-      class="flex flex-col items-center justify-center gap-1.5 p-2 md:hidden"
-      onclick={toggleMenu}
-      title="切换菜单"
-      aria-label="切换菜单"
-      aria-expanded={isMenuOpen}
+    <a
+      class="ml-auto grid size-11 place-items-center rounded-md text-zinc-600 hover:text-zinc-950 dark:text-slate-300 dark:hover:text-white"
+      href="https://github.com/TASA-Ed"
+      target="_blank"
+      rel="external noopener noreferrer"
+      aria-label="TASA-Ed GitHub"
     >
-      <span
-        class="block h-0.5 w-6 rounded-full bg-slate-900 transition-all duration-300 dark:bg-slate-100"
-        class:rotate-45={isMenuOpen}
-        class:translate-y-2={isMenuOpen}
-      ></span>
-      <span
-        class="block h-0.5 w-6 rounded-full bg-slate-900 transition-all duration-300 dark:bg-slate-100"
-        class:opacity-0={isMenuOpen}
-      ></span>
-      <span
-        class="block h-0.5 w-6 rounded-full bg-slate-900 transition-all duration-300 dark:bg-slate-100"
-        class:-rotate-45={isMenuOpen}
-        class:-translate-y-2={isMenuOpen}
-      ></span>
-    </button>
+      <SiGithub class="size-5" aria-hidden="true" />
+    </a>
   </div>
-
-  <!-- 移动端下拉菜单 -->
-  {#if isMenuOpen}
-    <div
-      class="mt-4 mx-auto max-w-6xl overflow-hidden rounded-3xl border border-slate-200/70 bg-white/95 shadow-lg backdrop-blur dark:border-slate-800/80 dark:bg-slate-950/95 md:hidden"
-      transition:slide={{ duration: 200 }}
-    >
-      <nav class="flex flex-col p-4">
-        {#each navLinks as item, index (index)}
-          {#if isNavGroup(item)}
-            <!-- 移动端分组：可折叠 -->
-            <div>
-              <button
-                class="flex w-full cursor-pointer items-center justify-between rounded-lg px-4 py-3 text-sm font-medium text-slate-600 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
-                onclick={() => toggleMobileGroup(item.label)}
-                aria-expanded={openMobileGroup === item.label}
-              >
-                <span class="flex items-center gap-1.5">
-                  <ChartNoAxesGantt class="h-3.5 w-3.5 opacity-50" aria-hidden="true" />
-                  {item.label}
-                </span>
-                <svg
-                  class="h-3.5 w-3.5 transition-transform duration-200"
-                  class:rotate-180={openMobileGroup === item.label}
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
-                    clip-rule="evenodd"
-                  />
-                </svg>
-              </button>
-
-              {#if openMobileGroup === item.label}
-                <div
-                  class="ml-4 mt-1 flex flex-col border-l-2 border-slate-100 pl-2 dark:border-slate-800"
-                  transition:slide={{ duration: 200 }}
-                >
-                  {#each item.items as link (link.href)}
-                    <a
-                      class="cursor-pointer rounded-lg px-4 py-2.5 text-sm font-medium text-slate-600 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
-                      aria-label={link.label}
-                      title={link.label}
-                      href={getLinkHref(link)}
-                      target={isExternalLink(link.href) ? "_blank" : undefined}
-                      rel={isExternalLink(link.href) ? "external" : undefined}
-                      onclick={handleLinkClick}
-                    >
-                      {link.label}
-                    </a>
-                  {/each}
-                </div>
-              {/if}
-            </div>
-          {:else}
-            <!-- 普通链接 -->
-            <a
-              class="cursor-pointer rounded-lg px-4 py-3 text-sm font-medium text-slate-600 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
-              aria-label={item.label}
-              title={item.label}
-              href={getLinkHref(item)}
-              target={isExternalLink(item.href) ? "_blank" : undefined}
-              rel={isExternalLink(item.href) ? "external" : undefined}
-              onclick={handleLinkClick}
-            >
-              {item.label}
-            </a>
-          {/if}
-        {/each}
-      </nav>
-    </div>
-  {/if}
 </header>
 
-<!-- 点击遮罩关闭菜单 -->
 {#if isMenuOpen}
-  <!-- svelte-ignore a11y_click_events_have_key_events -->
-  <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <div
-    class="fixed inset-0 z-40 bg-black/20 backdrop-blur-sm md:hidden"
-    onclick={closeMenu}
-    transition:fade={{ duration: 200 }}
-  ></div>
+  <button aria-label="关闭菜单" tabindex="-1" class="fixed inset-0 z-40 bg-black/20 md:hidden" onclick={closeMenu}></button>
 {/if}

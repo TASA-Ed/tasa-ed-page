@@ -39,9 +39,9 @@
   ];
 </script>
 
-<footer class="border-t border-zinc-200/50 py-10 dark:border-zinc-800/50">
+<footer class="border-t border-zinc-200 dark:border-slate-800">
   <div
-    class="mx-auto flex max-w-6xl flex-col gap-6 px-6 text-xs text-zinc-500 dark:text-zinc-300 md:flex-row md:items-center lg:justify-between"
+    class="site-frame flex flex-col gap-6 px-4 py-10 text-xs text-zinc-600 sm:px-6 dark:text-zinc-300 lg:flex-row lg:items-center lg:justify-between"
   >
     <!-- 左侧：版权声明 -->
     <div>

@@ -2,12 +2,73 @@
 
 :root {
   color-scheme: light dark;
+  --header-height: 4.25rem;
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: var(--header-height);
+}
+
+@layer components {
+  .site-frame {
+    @apply mx-auto max-w-[96rem] sm:w-[calc(100%-2rem)] sm:border-x border-zinc-200 dark:border-slate-800;
+  }
+
+  .page-sections {
+    @apply divide-y divide-zinc-200 dark:divide-slate-800;
+  }
+
+  .hero {
+    @apply relative isolate overflow-hidden px-4 py-16 text-center sm:py-24;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(var(--color-orange-500) 0.8px, transparent 1px) center / 16px 16px;
+    opacity: 0.32;
+    mask-image: linear-gradient(to right, black, transparent 35% 65%, black);
+  }
+
+  .hero h1 {
+    @apply text-4xl leading-tight font-semibold tracking-tight sm:text-5xl lg:text-6xl;
+  }
+
+  .hero h1 span {
+    @apply text-orange-600 dark:text-orange-400;
+  }
+
+  .hero-intro {
+    @apply mx-auto mt-5 max-w-xl text-pretty leading-7 text-zinc-600 sm:text-lg sm:leading-8 dark:text-slate-300;
+  }
+
+  .action {
+    @apply inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md border border-zinc-300 px-5 text-sm font-medium transition-colors hover:border-orange-500 hover:bg-orange-50 motion-reduce:transition-none dark:border-slate-700 dark:hover:border-orange-400 dark:hover:bg-orange-950/30;
+  }
+
+  .action.primary {
+    @apply border-transparent bg-orange-500 font-semibold text-zinc-950 hover:bg-orange-400;
+  }
+
+  .section-heading {
+    @apply flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 px-4 py-7 sm:px-6 sm:py-9 dark:border-slate-800;
+  }
+
+  .section-heading h2 {
+    @apply text-2xl font-semibold tracking-tight sm:text-3xl;
+  }
+
+  .section-heading p {
+    @apply text-sm text-zinc-600 dark:text-slate-400;
+  }
+
+  .section-heading a, .text-link {
+    @apply font-medium text-orange-700 underline decoration-orange-300 underline-offset-4 hover:decoration-current dark:text-orange-400 dark:decoration-orange-800;
+  }
 }
 
 body {
@@ -66,34 +127,13 @@ footer {
   }
 }
 
-@keyframes gradient {
-  0%,
-  100% {
-    background-position: 0 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-@layer base {
-  .animate-gradient,
-  h1 {
-    @apply bg-linear-to-r from-slate-900 via-slate-700 to-slate-500 dark:via-slate-300 dark:to-slate-100 dark:hover:text-white/90 bg-clip-text text-transparent;
-    background-size: 200% 200%;
-    animation: gradient 3s ease infinite;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   ::view-transition-old(root),
-  ::view-transition-new(root),
-  .animate-gradient,
-  h1 {
+  ::view-transition-new(root) {
     animation: none;
   }
 }

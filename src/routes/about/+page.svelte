@@ -31,54 +31,47 @@
   <meta property="og:description" content={description} />
 </svelte:head>
 
-<section aria-labelledby="studio-title" class="mx-auto max-w-6xl px-6 pb-20 pt-12 md:pb-28 md:pt-20">
-  <div class="flex flex-col items-center gap-8 text-center">
-    <div class="h-32 w-32 md:h-40 md:w-40">
-      <img src={asset("assets/tasaed.svg")} alt="TASA-Ed 工作室 logo" width="128" height="128" class="h-full w-full" fetchpriority="high" />
-    </div>
-    <div class="space-y-5">
-      <p class="text-xs font-semibold tracking-[0.3em] text-slate-500 dark:text-slate-400">关于我们</p>
-      <h1 id="studio-title" class="text-4xl font-semibold leading-tight md:text-6xl">TASA-Ed 工作室</h1>
-      <p class="mx-auto max-w-xl text-lg leading-8 text-slate-600 dark:text-slate-300">我们希望，我们所做的一切都能被他人采用。</p>
-    </div>
-  </div>
-</section>
+<div class="site-frame page-sections">
+  <header class="hero">
+    <img src={asset("assets/tasaed.svg")} alt="" width="72" height="72" class="mx-auto mb-6" fetchpriority="high" />
+    <h1>关于 <span>TASA-Ed</span></h1>
+    <p class="hero-intro">我们希望，我们所做的一切都能被他人采用。</p>
+  </header>
 
-<section aria-labelledby="story-title" class="mx-auto max-w-6xl px-6 pb-20 md:pb-28">
-  <div class="grid gap-10 border-t border-slate-200 pt-10 dark:border-slate-800 md:grid-cols-[1fr_1.6fr] md:gap-16">
-    <div class="space-y-5">
-      <p class="text-xs font-semibold tracking-[0.3em] text-slate-500 dark:text-slate-400">故事与目标</p>
-      <h2 id="story-title" class="text-3xl font-semibold leading-snug md:text-4xl">始于 SCP 2.5D<br />致力于分享</h2>
-    </div>
-    <div class="space-y-6 text-base leading-8 text-slate-600 dark:text-slate-300">
+  <section aria-labelledby="story-title" class="grid divide-zinc-200 md:grid-cols-[2fr_3fr] md:divide-x dark:divide-slate-800">
+    <h2 id="story-title" class="px-4 pt-12 text-3xl leading-snug font-semibold tracking-tight sm:px-6 md:py-16 lg:px-12 lg:text-4xl">
+      始于 SCP 2.5D<br />致力于分享
+    </h2>
+    <div class="space-y-6 px-4 pt-6 pb-12 leading-8 text-zinc-600 sm:px-6 md:py-16 lg:px-12 dark:text-slate-300">
       <p>TASA-Ed 工作室由德二吹风机在 2020 年 12 月 20 日创立，主旨是产出有意义的内容！</p>
       <p>一开始只是为了 SCP 2.5D 而创立工作室，后来又陆续做起了软件、自媒体、开源项目等内容，可以实现的想法基本都做了一遍，目前主要专注于开源项目。</p>
       <p>我们的目标其实很简单，做出来有人用就好了，这也是能一直做下去的原因。互联网的本质就是分享，只要作品对你有用，我们就很开心了。</p>
-      <a href="https://wiki.tasaed.top/wiki/tasaed.html" target="_blank" rel="external noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-900 underline-offset-4 hover:underline focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500 dark:text-white">在 Wiki 查看更多 <ArrowUpRight class="h-4 w-4" aria-hidden="true" /></a>
+      <a href="https://wiki.tasaed.top/wiki/tasaed.html" target="_blank" rel="external noopener noreferrer" class="action">
+        在 Wiki 查看更多 <ArrowUpRight class="size-4" aria-hidden="true" />
+      </a>
     </div>
-  </div>
-</section>
+  </section>
 
-<section aria-labelledby="members-title" class="mx-auto max-w-6xl px-6 pb-24">
-  <div class="space-y-4 border-t border-slate-200 pb-10 pt-10 dark:border-slate-800">
-    <p class="text-xs font-semibold tracking-[0.3em] text-slate-500 dark:text-slate-400">工作室成员</p>
-    <h2 id="members-title" class="text-3xl font-semibold md:text-4xl">认识一下我们</h2>
+  <section aria-labelledby="members-title">
+    <div class="section-heading"><h2 id="members-title">工作室成员</h2></div>
+    <div class="grid divide-y divide-zinc-200 md:grid-cols-2 md:divide-x md:divide-y-0 dark:divide-slate-800">
+      {#each members as member (member.handle)}
+        <article class="flex items-start gap-5 px-4 py-12 sm:px-6 lg:px-12 lg:py-16">
+          <img src={member.avatar} alt={`${member.name}的头像`} width="96" height="96" loading="lazy" class="size-16 shrink-0 object-cover sm:size-24" />
+          <div class="min-w-0 space-y-3">
+            <h3 class="text-xl font-semibold">{member.name}</h3>
+            <p class="font-mono text-sm text-zinc-600 dark:text-slate-400">@{member.handle}</p>
+            <p class="leading-7 text-zinc-600 dark:text-slate-300">{member.role}</p>
+            <a href={member.href} target="_blank" rel="external noopener noreferrer" aria-label={`${member.name}的 GitHub 主页`} class="action">
+              <SiGithub class="size-4" aria-hidden="true" /> GitHub
+            </a>
+          </div>
+        </article>
+      {/each}
+    </div>
+  </section>
+  <div class="flex flex-wrap items-center justify-between gap-6 px-4 py-14 sm:px-6 lg:px-12 lg:py-20">
+    <p class="text-xl font-semibold">有想法想聊一聊？随时可以找我们！</p>
+    <a href={`${resolve("/")}#contact`} class="action primary">联系我们 <ArrowUpRight class="size-4" aria-hidden="true" /></a>
   </div>
-  <div class="grid md:grid-cols-2">
-    {#each members as member (member.handle)}
-      <article class="flex flex-col items-start gap-6 border border-slate-200 bg-white/80 p-6 dark:border-slate-800 dark:bg-slate-900/60 sm:flex-row sm:p-8">
-        <img src={member.avatar} alt={`${member.name}的头像`} width="96" height="96" loading="lazy" class="h-24 w-24 shrink-0 rounded-2xl object-cover" />
-        <div class="min-w-0 space-y-3">
-          <h3 class="text-xl font-semibold">{member.name}</h3>
-          <p class="font-mono text-sm text-slate-500 dark:text-slate-400">@{member.handle}</p>
-          <p class="text-sm leading-6 text-slate-600 dark:text-slate-300">{member.role}</p>
-          <a href={member.href} target="_blank" rel="external noopener noreferrer" aria-label={`${member.name}的 GitHub 主页`} class="inline-flex min-h-11 items-center gap-2 rounded text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500"><SiGithub class="h-4 w-4" aria-hidden="true" />GitHub <ArrowUpRight class="h-4 w-4" aria-hidden="true" /></a>
-        </div>
-      </article>
-    {/each}
-  </div>
-  <div class="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-slate-100 px-6 py-6 dark:bg-slate-900 md:px-8">
-    <p class="text-base leading-7 text-slate-600 dark:text-slate-300">有想法想聊一聊？随时可以找我们！</p>
-    <a href={`${resolve("/")}#contact`} class="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold transition-colors hover:border-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500 motion-reduce:transition-none dark:border-slate-700 dark:bg-slate-950 dark:hover:border-slate-400">联系我们 <ArrowUpRight class="h-4 w-4" aria-hidden="true" /></a>
-  </div>
-</section>
+</div>

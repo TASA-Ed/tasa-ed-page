@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
+  import ArrowDown from "@lucide/svelte/icons/arrow-down";
   import Mail from "@lucide/svelte/icons/mail";
   import SiGithub from '@icons-pack/svelte-simple-icons/icons/SiGithub';
   import SiQq from '@icons-pack/svelte-simple-icons/icons/SiQq';
@@ -151,204 +152,110 @@
   <meta property="og:description" content={desc} />
 </svelte:head>
 
-<section class="mx-auto flex max-w-6xl flex-col gap-12 px-6 pb-20 pt-16">
-  <div class="flex flex-col gap-6">
-    <div class="space-y-6">
-      <h1 class="text-4xl font-semibold leading-tight md:text-6xl">TASA-Ed 工作室</h1>
-      <p class="max-w-2xl text-lg text-slate-600 dark:text-slate-300">
-        由德二吹风机创立，专注于自媒体、软件与游戏开发、网站建设。我们喜欢开源，也希望所做的作品能被他人采用！
-      </p>
+<div class="site-frame page-sections">
+  <section class="hero lg:py-28">
+    <h1 class="text-[clamp(2rem,6vw,5rem)]">TASA-Ed <span>工作室</span></h1>
+    <p class="hero-intro">
+      由德二吹风机创立，专注于自媒体、软件与游戏开发、网站建设。<br class="hidden sm:block" />我们喜欢开源，也希望所做的作品能被他人采用！
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a class="action primary" href="#work">探索项目 <ArrowDown class="size-4" aria-hidden="true" /></a>
+      <a class="action" href="#contact">联系我们 <Mail class="size-4" aria-hidden="true" /></a>
     </div>
-    <div class="flex flex-wrap items-center gap-4">
-      <a
-        class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-slate-700 motion-reduce:transition-none dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
-        href="#work"
-        title="探索我们的项目"
-      >
-        探索项目
-        <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
-      </a>
-      <a
-        class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-6 py-3 text-sm font-semibold text-slate-700 transition-colors duration-200 hover:border-slate-900 hover:bg-slate-100 hover:text-slate-900 motion-reduce:transition-none dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-200 dark:hover:border-white dark:hover:bg-slate-800 dark:hover:text-white"
-        href="#contact"
-        title="联系我们"
-        aria-label="联系我们"
-      >
-        联系我们
-        <Mail class="h-4 w-4" aria-hidden="true" />
-      </a>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section id="work" bind:this={workSection} aria-labelledby="work-title" class="mx-auto max-w-6xl px-6 pb-28">
-  <div class="space-y-4 border-t border-slate-200 pb-12 pt-10 dark:border-slate-800 md:pb-16">
-    <p class="text-xs font-semibold tracking-[0.3em] text-slate-500 dark:text-slate-400">我们在做什么</p>
-    <h2 id="work-title" class="text-3xl font-semibold md:text-4xl">精选项目</h2>
-    <p class="max-w-xl text-base leading-7 text-slate-600 dark:text-slate-300">如需更多项目请查看 GitHub 或 Wiki。</p>
-  </div>
-  <div class="project-showcase border-y border-slate-200 dark:border-slate-800">
-    <nav aria-label="精选项目索引" class="project-index hidden border-r border-slate-200 pr-6 dark:border-slate-800 lg:block">
-      <div class="sticky top-28 space-y-2 py-8">
-        <p class="mb-6 text-xs tracking-[0.2em] text-slate-500 dark:text-slate-400">精选项目</p>
+  <section id="work" bind:this={workSection} aria-labelledby="work-title">
+    <div class="section-heading">
+      <h2 id="work-title">精选项目</h2>
+      <p>更多项目请查看 <a href="https://github.com/TASA-Ed" target="_blank" rel="external noopener noreferrer">GitHub</a> 或 <a href="https://wiki.tasaed.top/wiki/tasaed.html" target="_blank" rel="external noopener noreferrer">Wiki</a>。</p>
+    </div>
+    <div class="lg:grid lg:grid-cols-[22%_1fr]">
+      <nav aria-label="精选项目索引" class="hidden border-r border-zinc-200 lg:block dark:border-slate-800">
+        <div class="sticky top-(--header-height) py-6">
+          {#each projects as project, index (project.id)}
+            <a
+              href={`#${project.id}`}
+              aria-current={activeProject === index ? "location" : undefined}
+              class="flex items-baseline gap-4 border-l-2 border-transparent px-6 py-3 text-sm leading-6 text-zinc-600 hover:text-orange-700 aria-[current=location]:border-orange-500 aria-[current=location]:font-semibold aria-[current=location]:text-orange-700 dark:text-slate-400 dark:hover:text-orange-400 dark:aria-[current=location]:text-orange-400"
+            >
+              <span class="font-mono text-xs" aria-hidden="true">0{index + 1}</span>
+              {project.title}
+            </a>
+          {/each}
+        </div>
+      </nav>
+      <div class="min-w-0 divide-y divide-zinc-200 dark:divide-slate-800">
         {#each projects as project, index (project.id)}
-          <a href={`#${project.id}`} aria-current={activeProject === index ? "location" : undefined} class="project-index-link flex min-h-11 items-start gap-3 rounded-lg px-3 py-3 text-sm text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500 motion-reduce:transition-none dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-white">
-            <span>{project.title}</span>
-          </a>
-        {/each}
-      </div>
-    </nav>
-    <div class="min-w-0 divide-y divide-slate-200 dark:divide-slate-800">
-      {#each projects as project, index (project.id)}
-        <article id={project.id} data-index={index} class="project-card grid gap-6 py-10 md:py-14 lg:grid-cols-2 lg:gap-16 lg:pl-10">
-          <div class="space-y-4">
-            <h3 class="text-2xl font-semibold leading-snug md:text-3xl">{project.title}</h3>
-            <p class="text-lg font-medium text-slate-700 dark:text-slate-200">{project.headline}</p>
-          </div>
-          <div class="flex h-full flex-col gap-6">
-            <p class="max-w-lg text-base leading-7 text-slate-600 dark:text-slate-300">{project.description}</p>
-            <div class="mt-auto space-y-4">
-              <div class="flex flex-wrap gap-2 text-xs text-slate-600 dark:text-slate-300">
+          <article id={project.id} data-index={index} class="project-card grid gap-5 px-4 py-8 sm:px-6 md:grid-cols-2 md:gap-10 lg:p-10">
+            <div>
+              <h3 class="text-2xl leading-snug font-semibold tracking-tight lg:text-3xl">{project.title}</h3>
+              <p class="mt-3 leading-7 text-zinc-600 dark:text-slate-300">{project.headline}</p>
+              <div class="mt-5 flex flex-wrap gap-2 text-xs text-zinc-600 dark:text-slate-300">
                 {#each project.tags as tag (tag)}
-                  <span class="rounded-full border border-slate-200 px-3 py-1.5 dark:border-slate-700">{tag}</span>
+                  <span class="border border-zinc-200 px-2 py-1 dark:border-slate-700">{tag}</span>
                 {/each}
               </div>
-              <a
-                href={project.href}
-                target="_blank"
-                rel="external noopener noreferrer"
-                aria-label={`查看 ${project.title} 项目`}
-                class="inline-flex min-h-11 items-center gap-3 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold transition-colors hover:border-slate-900 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500 motion-reduce:transition-none dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-400 dark:hover:bg-slate-800"
-              >
-                查看项目
-                <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+            </div>
+            <div class="flex flex-col items-start justify-between gap-6">
+              <p class="max-w-lg leading-7 text-zinc-600 dark:text-slate-300">{project.description}</p>
+              <a class="action" href={project.href} target="_blank" rel="external noopener noreferrer" aria-label={`查看 ${project.title} 项目`}>
+                查看项目 <ArrowUpRight class="size-4" aria-hidden="true" />
               </a>
             </div>
-          </div>
-        </article>
-      {/each}
-    </div>
-  </div>
-</section>
-
-<section id="community" aria-labelledby="community-title" class="mx-auto max-w-6xl px-6 pb-20">
-  <div class="space-y-3 pb-8">
-    <p class="text-xs font-semibold uppercase tracking-[0.3em] text-slate-500 dark:text-slate-400">
-      内容与社区
-    </p>
-    <h2 id="community-title" class="text-3xl font-semibold md:text-4xl">不止代码</h2>
-    <p class="max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-300">
-      项目之外，还有文章、资料和赞助。你可以从这些地方继续了解我们的信息。
-    </p>
-  </div>
-  <div class="grid gap-6 md:grid-cols-3">
-    {#each resources as resource (resource.id)}
-      <a
-        class="group flex flex-col gap-4 rounded-3xl border border-slate-200/70 bg-white/80 p-6 shadow-sm transition-colors duration-200 hover:border-slate-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500 motion-reduce:transition-none dark:border-slate-800/70 dark:bg-slate-900/60 dark:hover:border-slate-600"
-        href={resource.href}
-        target="_blank"
-        rel="external noopener noreferrer"
-      >
-        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">{resource.tags[0]}</p>
-        <div class="flex items-center justify-between gap-3">
-          <h3 class="text-lg font-semibold">{resource.title}</h3>
-          <ArrowUpRight class="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-        </div>
-        <p class="text-base leading-7 text-slate-600 dark:text-slate-300">{resource.description}</p>
-      </a>
-    {/each}
-  </div>
-  <div class="mt-10 flex flex-col items-start justify-between gap-6 rounded-3xl bg-slate-100 p-6 dark:bg-slate-900 md:flex-row md:items-center md:p-8">
-    <div class="max-w-2xl space-y-3">
-      <h3 class="text-xl font-semibold">喜欢开源吗？一起参与吧！</h3>
-      <p class="text-base leading-7 text-slate-600 dark:text-slate-300">
-        在 GitHub 查看我们所有的开源项目。遇到问题可以在对应的仓库提交 Issue，也欢迎通过 PR 改进项目。不过参与前请先阅读项目的许可证与贡献说明！
-      </p>
-    </div>
-    <a
-      class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold transition-colors duration-200 hover:border-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500 motion-reduce:transition-none dark:border-slate-700 dark:bg-slate-950 dark:hover:border-slate-400"
-      href="https://github.com/orgs/TASA-Ed/repositories?type=all"
-      target="_blank"
-      rel="external noopener noreferrer"
-    >
-      <SiGithub class="h-4 w-4" aria-hidden="true" />
-      浏览开源仓库
-      <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
-    </a>
-  </div>
-</section>
-
-<section id="contact" class="mx-auto max-w-6xl px-6 pb-24">
-  <div
-    class="grid gap-10 rounded-3xl border border-slate-200/70 bg-white/80 p-6 shadow-sm dark:border-slate-800/70 dark:bg-slate-900/60 md:grid-cols-[1.2fr_1fr] md:p-10"
-  >
-    <div class="space-y-4">
-      <p
-        class="text-xs font-semibold uppercase tracking-[0.3em] text-slate-600 dark:text-slate-300"
-      >
-        联系我们
-      </p>
-      <h2 class="text-3xl font-semibold text-slate-900 dark:text-white md:text-4xl">
-        想联系我们或一起做点有意思的项目？
-      </h2>
-      <p class="text-sm text-slate-600 dark:text-slate-300">
-        想要与我们交流技术想法或合作吗？可以通过邮件、GitHub 或 QQ 群来联系我们！
-      </p>
-    </div>
-    <div
-      class="space-y-4 rounded-2xl border border-slate-200/70 bg-white/90 p-6 dark:border-slate-800/70 dark:bg-slate-950/70"
-    >
-      <p class="text-sm font-semibold text-slate-900 dark:text-white">联系方式</p>
-      <div class="space-y-4">
-        {#each socialLinks as link (link.id)}
-          {#if isExternalLink(link.href)}
-            <a
-              class="flex cursor-pointer items-center gap-3 text-base font-medium text-slate-900 transition-colors duration-200 hover:text-slate-600 motion-reduce:transition-none dark:text-white dark:hover:text-slate-300"
-              href={link.href}
-              target="_blank"
-              rel="external"
-              title={link.label}
-              aria-label={link.label}
-            >
-              <link.icon class="h-5 w-5 shrink-0" aria-hidden="true" />
-              <span class="break-all">{link.display}</span>
-            </a>
-          {:else}
-            <a
-              class="flex cursor-pointer items-center gap-3 text-base font-medium text-slate-900 transition-colors duration-200 hover:text-slate-600 motion-reduce:transition-none dark:text-white dark:hover:text-slate-300"
-              href={`mailto:${link.href}`}
-              title={link.label}
-              aria-label={link.label}
-            >
-              <link.icon class="h-5 w-5 shrink-0" aria-hidden="true" />
-              <span class="break-all">{link.display}</span>
-            </a>
-          {/if}
+          </article>
         {/each}
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<style>
-  .project-index-link[aria-current="location"] {
-    background: var(--color-slate-200);
-    color: var(--color-slate-900);
-    font-weight: 600;
-  }
-  @media (prefers-color-scheme: dark) {
-    .project-index-link[aria-current="location"] {
-      background: var(--color-slate-800);
-      color: var(--color-slate-100);
-    }
-  }
+  <section id="community" aria-labelledby="community-title">
+    <div class="section-heading py-12 sm:py-16">
+      <h2 id="community-title">内容与社区</h2>
+    </div>
+    <div class="grid divide-y divide-zinc-200 md:grid-cols-3 md:divide-x md:divide-y-0 dark:divide-slate-800">
+      {#each resources as resource (resource.id)}
+        <a class="px-6 py-16 transition-colors hover:bg-zinc-50 sm:px-8 md:py-24 dark:hover:bg-slate-900" href={resource.href} target="_blank" rel="external noopener noreferrer">
+          <p class="text-xs text-zinc-600 dark:text-slate-400">{resource.tags[0]}</p>
+          <h3 class="mt-4 flex items-center justify-between gap-3 text-xl font-semibold">
+            {resource.title} <ArrowUpRight class="size-5" aria-hidden="true" />
+          </h3>
+          <p class="mt-3 leading-7 text-zinc-600 dark:text-slate-300">{resource.description}</p>
+        </a>
+      {/each}
+    </div>
+    <div class="flex flex-col items-start justify-between gap-6 border-t border-zinc-200 px-4 py-14 sm:px-6 md:flex-row md:items-center md:py-20 dark:border-slate-800">
+      <div class="max-w-3xl space-y-3">
+        <h3 class="text-xl font-semibold">喜欢开源吗？一起参与吧！</h3>
+        <p class="leading-7 text-zinc-600 dark:text-slate-300">
+          在 GitHub 查看我们所有的开源项目。遇到问题可以在对应的仓库提交 Issue，也欢迎通过 PR 改进项目。不过参与前请先阅读项目的许可证与贡献说明！
+        </p>
+      </div>
+      <a class="action" href="https://github.com/orgs/TASA-Ed/repositories?type=all" target="_blank" rel="external noopener noreferrer">
+        <SiGithub class="size-4" aria-hidden="true" /> 浏览开源仓库
+      </a>
+    </div>
+  </section>
 
-
-  @media (min-width: 1024px) {
-    .project-showcase {
-      display: grid;
-      grid-template-columns: 13rem minmax(0, 1fr);
-    }
-  }
-
-</style>
+  <section id="contact" aria-labelledby="contact-title" class="grid divide-y divide-zinc-200 md:grid-cols-2 md:divide-x md:divide-y-0 dark:divide-slate-800">
+    <div class="flex flex-col justify-center px-4 py-20 sm:px-6 md:py-32 lg:px-12 lg:py-44">
+      <h2 id="contact-title" class="text-4xl sm:text-5xl lg:text-6xl">联系<span class="text-orange-600 dark:text-orange-400">我们</span></h2>
+      <p class="mt-6 max-w-md text-pretty leading-7 text-zinc-600 sm:text-lg sm:leading-8 dark:text-slate-300">想要与我们交流技术想法或合作吗？可以通过邮件、GitHub 或 QQ 群来联系我们！</p>
+    </div>
+    <div class="grid divide-y divide-zinc-200 dark:divide-slate-800">
+      {#each socialLinks as link (link.id)}
+        {@const external = isExternalLink(link.href)}
+        <a
+          class="flex items-center gap-4 px-4 py-10 text-lg font-medium transition-colors hover:bg-orange-50 hover:text-orange-700 sm:px-6 sm:text-xl md:py-14 lg:gap-6 lg:px-12 lg:text-2xl dark:hover:bg-orange-950/30 dark:hover:text-orange-400"
+          href={external ? link.href : `mailto:${link.href}`}
+          target={external ? "_blank" : undefined}
+          rel={external ? "external noopener noreferrer" : undefined}
+          aria-label={`${link.label}: ${link.display}`}
+        >
+          <link.icon class="size-5 shrink-0 text-orange-600 lg:size-6 dark:text-orange-400" aria-hidden="true" />
+          <span class="break-all">{link.display}</span>
+          <ArrowUpRight class="ml-auto size-5 shrink-0 lg:size-6" aria-hidden="true" />
+        </a>
+      {/each}
+    </div>
+  </section>
+</div>
