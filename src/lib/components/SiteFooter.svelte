@@ -95,7 +95,7 @@
           href={badge.href}
           rel="noopener noreferrer"
           target="_blank"
-          class="transition-all duration-300 opacity-90 hover:opacity-100"
+          class="transition-all duration-300 opacity-90 hover:opacity-100 dark:opacity-85 dark:hover:opacity-90"
         >
           <img
             class="rounded-sm"
