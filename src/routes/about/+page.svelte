@@ -33,7 +33,7 @@
 
 <div class="site-frame page-sections">
   <header class="hero">
-    <img src={asset("assets/tasaed.svg")} alt="" width="72" height="72" class="mx-auto mb-6" fetchpriority="high" />
+    <img src={asset("assets/tasaed.svg")} alt="" width="128" height="128" class="mx-auto mb-6" fetchpriority="high" />
     <h1>关于 <span>TASA-Ed</span></h1>
     <p class="hero-intro">我们希望，我们所做的一切都能被他人采用。</p>
   </header>

@@ -6,6 +6,7 @@
   import Menu from "@lucide/svelte/icons/menu";
   import X from "@lucide/svelte/icons/x";
   import SiGithub from "@icons-pack/svelte-simple-icons/icons/SiGithub";
+  import SiQq from "@icons-pack/svelte-simple-icons/icons/SiQq";
 
   const navLinks: NavItem[] = [
     {
@@ -31,7 +32,7 @@
     {
       label: "Wiki",
       items: [
-        { label: "PHP-API", href: "https://wiki.tasaed.top/wiki/api.html" },
+        { label: "PHP-API", href: "https://wiki.tasaed.top/api/" },
         {
           label: "常见问题",
           href: "https://wiki.tasaed.top/wiki/ourwebsite.html#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"
@@ -159,15 +160,26 @@
         {/if}
       {/each}
     </nav>
-    <a
-      class="ml-auto grid size-11 place-items-center rounded-md text-zinc-600 hover:text-zinc-950 dark:text-slate-300 dark:hover:text-white"
-      href="https://github.com/TASA-Ed"
-      target="_blank"
-      rel="external noopener noreferrer"
-      aria-label="TASA-Ed GitHub"
-    >
-      <SiGithub class="size-5" aria-hidden="true" />
-    </a>
+    <div class="ml-auto flex space-x-0.5 pl-4">
+        <a
+          class="grid size-9 place-items-center rounded-md text-zinc-600 hover:text-zinc-950 dark:text-slate-300 dark:hover:text-white"
+          href="https://github.com/TASA-Ed"
+          target="_blank"
+          rel="external noopener noreferrer"
+          aria-label="TASA-Ed GitHub"
+        >
+          <SiGithub title="TASA-Ed GitHub" class="size-5" aria-hidden="true" />
+        </a>
+        <a
+          class="grid size-9 place-items-center rounded-md text-zinc-600 hover:text-zinc-950 dark:text-slate-300 dark:hover:text-white"
+          href="https://qm.qq.com/q/nC2N5Y1UX0"
+          target="_blank"
+          rel="external noopener noreferrer"
+          aria-label="TASA-Ed QQ 交流群"
+        >
+          <SiQq title="TASA-Ed QQ 交流群" class="size-5" aria-hidden="true" />
+        </a>
+    </div>
   </div>
 </header>
 

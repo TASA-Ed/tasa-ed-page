@@ -223,39 +223,64 @@
         </a>
       {/each}
     </div>
-    <div class="flex flex-col items-start justify-between gap-6 border-t border-zinc-200 px-4 py-14 sm:px-6 md:flex-row md:items-center md:py-20 dark:border-slate-800">
-      <div class="max-w-3xl space-y-3">
-        <h3 class="text-xl font-semibold">喜欢开源吗？一起参与吧！</h3>
+    <div
+      class="community-callout flex flex-col items-start justify-between gap-6 border-t border-zinc-200 bg-zinc-50/70 px-6 py-10 sm:px-8 md:flex-row md:items-center lg:gap-12 lg:px-10 lg:py-12 dark:border-slate-800 dark:bg-slate-900/40"
+    >
+      <div class="max-w-2xl space-y-2.5">
+        <h3 class="text-xl font-semibold tracking-tight lg:text-2xl">
+          喜欢开源吗？<span class="text-orange-600 dark:text-orange-400">一起参与吧！</span>
+        </h3>
         <p class="leading-7 text-zinc-600 dark:text-slate-300">
           在 GitHub 查看我们所有的开源项目。遇到问题可以在对应的仓库提交 Issue，也欢迎通过 PR 改进项目。不过参与前请先阅读项目的许可证与贡献说明！
         </p>
       </div>
-      <a class="action" href="https://github.com/orgs/TASA-Ed/repositories?type=all" target="_blank" rel="external noopener noreferrer">
-        <SiGithub class="size-4" aria-hidden="true" /> 浏览开源仓库
+      <a
+        class="action bg-white dark:bg-slate-950"
+        href="https://github.com/orgs/TASA-Ed/repositories?type=all"
+        target="_blank"
+        rel="external noopener noreferrer"
+      >
+        <SiGithub title="开源仓库" class="size-4" aria-hidden="true" /> 浏览开源仓库
       </a>
     </div>
   </section>
 
   <section id="contact" aria-labelledby="contact-title" class="grid divide-y divide-zinc-200 md:grid-cols-2 md:divide-x md:divide-y-0 dark:divide-slate-800">
-    <div class="flex flex-col justify-center px-4 py-20 sm:px-6 md:py-32 lg:px-12 lg:py-44">
-      <h2 id="contact-title" class="text-4xl sm:text-5xl lg:text-6xl">联系<span class="text-orange-600 dark:text-orange-400">我们</span></h2>
-      <p class="mt-6 max-w-md text-pretty leading-7 text-zinc-600 sm:text-lg sm:leading-8 dark:text-slate-300">想要与我们交流技术想法或合作吗？可以通过邮件、GitHub 或 QQ 群来联系我们！</p>
+    <div class="contact-intro flex flex-col justify-center px-6 py-14 sm:px-8 md:py-20 lg:px-12 lg:py-24">
+      <h2 id="contact-title" class="text-4xl leading-tight font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+        联系<span class="text-orange-600 dark:text-orange-400">我们</span>
+      </h2>
+      <p class="mt-5 max-w-md text-pretty leading-7 text-zinc-600 sm:text-lg sm:leading-8 dark:text-slate-300">
+        想要与我们交流技术想法或合作吗？可以通过邮件、GitHub 或 QQ 群来联系我们！
+      </p>
     </div>
-    <div class="grid divide-y divide-zinc-200 dark:divide-slate-800">
+    <ul class="grid divide-y divide-zinc-200 dark:divide-slate-800">
       {#each socialLinks as link (link.id)}
         {@const external = isExternalLink(link.href)}
-        <a
-          class="flex items-center gap-4 px-4 py-10 text-lg font-medium transition-colors hover:bg-orange-50 hover:text-orange-700 sm:px-6 sm:text-xl md:py-14 lg:gap-6 lg:px-12 lg:text-2xl dark:hover:bg-orange-950/30 dark:hover:text-orange-400"
-          href={external ? link.href : `mailto:${link.href}`}
-          target={external ? "_blank" : undefined}
-          rel={external ? "external noopener noreferrer" : undefined}
-          aria-label={`${link.label}: ${link.display}`}
-        >
-          <link.icon class="size-5 shrink-0 text-orange-600 lg:size-6 dark:text-orange-400" aria-hidden="true" />
-          <span class="break-all">{link.display}</span>
-          <ArrowUpRight class="ml-auto size-5 shrink-0 lg:size-6" aria-hidden="true" />
-        </a>
+        <li class="flex">
+          <a
+            class="group relative flex w-full items-center gap-4 px-6 py-7 transition-colors before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-orange-500 before:opacity-0 before:transition-opacity hover:bg-orange-50/70 hover:before:opacity-100 focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-orange-600 focus-visible:before:opacity-100 motion-reduce:transition-none motion-reduce:before:transition-none sm:px-8 sm:py-8 lg:gap-5 lg:px-12 lg:py-10 dark:hover:bg-orange-950/25 dark:focus-visible:outline-orange-400"
+            href={external ? link.href : `mailto:${link.href}`}
+            target={external ? "_blank" : undefined}
+            rel={external ? "external noopener noreferrer" : undefined}
+            aria-label={`${link.label}: ${link.display}`}
+          >
+            <link.icon title={link.label} class="size-5 shrink-0 text-orange-600 lg:size-6 dark:text-orange-400" aria-hidden="true" />
+            <span class="min-w-0">
+              <span class="block text-xs font-medium tracking-wide text-zinc-600 dark:text-slate-400">{link.label}</span>
+              <span
+                class="mt-0.5 block break-all font-mono text-base font-medium tracking-tight text-zinc-950 transition-colors group-hover:text-orange-700 motion-reduce:transition-none sm:text-lg lg:text-xl dark:text-slate-100 dark:group-hover:text-orange-400"
+              >
+                {link.display}
+              </span>
+            </span>
+            <ArrowUpRight
+              class="ml-auto size-5 shrink-0 text-zinc-500 transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-orange-600 motion-reduce:transition-none motion-reduce:transform-none dark:text-slate-400 dark:group-hover:text-orange-400"
+              aria-hidden="true"
+            />
+          </a>
+        </li>
       {/each}
-    </div>
+    </ul>
   </section>
 </div>

@@ -13,7 +13,7 @@ html {
 
 @layer components {
   .site-frame {
-    @apply mx-auto max-w-[96rem] sm:w-[calc(100%-2rem)] sm:border-x border-zinc-200 dark:border-slate-800;
+    @apply mx-auto max-w-384 sm:w-[calc(100%-2rem)] sm:border-x border-zinc-200 dark:border-slate-800;
   }
 
   .page-sections {
@@ -68,6 +68,31 @@ html {
 
   .section-heading a, .text-link {
     @apply font-medium text-orange-700 underline decoration-orange-300 underline-offset-4 hover:decoration-current dark:text-orange-400 dark:decoration-orange-800;
+  }
+
+  .community-callout,
+  .contact-intro {
+    @apply relative isolate overflow-hidden;
+  }
+
+  .community-callout::before,
+  .contact-intro::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(var(--color-orange-500) 0.8px, transparent 1px) center / 16px 16px;
+  }
+
+  .community-callout::before {
+    opacity: 0.2;
+    mask-image: linear-gradient(to left, black, transparent 55%);
+  }
+
+  .contact-intro::before {
+    opacity: 0.24;
+    mask-image: radial-gradient(ellipse 90% 85% at 0% 100%, black, transparent 72%);
   }
 }
 
