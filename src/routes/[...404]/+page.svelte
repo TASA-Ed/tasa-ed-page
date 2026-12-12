@@ -33,7 +33,10 @@
 
 <div class="site-frame hero flex min-h-[70svh] flex-col items-center justify-center">
   <h1 class="text-8xl sm:text-9xl"><span>404</span></h1>
-  <div class="mt-6 motion-safe:transition-opacity motion-safe:duration-500" class:opacity-0={!mounted}>
+  <div
+    class="mt-6 motion-safe:transition-opacity motion-safe:duration-500"
+    class:opacity-0={!mounted}
+  >
     <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">页面未找到</h2>
     <p class="hero-intro">很抱歉，我们找不到您要访问的页面。</p>
   </div>

@@ -89,7 +89,10 @@
       class="flex min-h-11 cursor-pointer items-center gap-2 rounded-md text-lg font-bold tracking-tight"
       title="返回顶部"
       aria-label="TASA-Ed 工作室，返回顶部"
-      onclick={() => { closeMenu(); window.scrollTo({ top: 0 }); }}
+      onclick={() => {
+        closeMenu();
+        window.scrollTo({ top: 0 });
+      }}
     >
       <img width="34" height="34" src="/assets/tasaed.svg" alt="" />
       TASA-Ed 工作室
@@ -98,7 +101,7 @@
     <button
       bind:this={menuButton}
       class="order-last -mr-2 grid size-11 cursor-pointer place-items-center rounded-md md:hidden"
-      onclick={() => isMenuOpen ? closeMenu() : isMenuOpen = true}
+      onclick={() => (isMenuOpen ? closeMenu() : (isMenuOpen = true))}
       aria-label="切换菜单"
       aria-controls="main-nav"
       aria-expanded={isMenuOpen}
@@ -123,7 +126,12 @@
               if (!isMenuOpen && openGroup === item.label) closeMenu();
             }}
             onfocusout={(event) => {
-              if (!isMenuOpen && openGroup === item.label && !event.currentTarget.contains(event.relatedTarget as Node | null)) closeMenu();
+              if (
+                !isMenuOpen &&
+                openGroup === item.label &&
+                !event.currentTarget.contains(event.relatedTarget as Node | null)
+              )
+                closeMenu();
             }}
           >
             <button
@@ -133,18 +141,23 @@
               onclick={() => toggleGroup(item.label)}
             >
               {item.label}
-              <ChevronDown class={`size-4 motion-safe:transition-transform ${openGroup === item.label ? 'rotate-180' : ''}`} aria-hidden="true" />
+              <ChevronDown
+                class={`size-4 motion-safe:transition-transform ${openGroup === item.label ? "rotate-180" : ""}`}
+                aria-hidden="true"
+              />
             </button>
             {#if openGroup === item.label}
-              <div class="ml-3 border-l border-zinc-200 bg-white p-1 md:absolute md:top-full md:left-0 md:ml-0 md:min-w-44 md:border dark:border-slate-800 dark:bg-slate-950">
+              <div
+                class="ml-3 border-l border-zinc-200 bg-white p-1 md:absolute md:top-full md:left-0 md:ml-0 md:min-w-44 md:border dark:border-slate-800 dark:bg-slate-950"
+              >
                 {#each item.items as link (link.href)}
                   <a
                     class="flex min-h-11 items-center rounded-md px-3 hover:bg-orange-50 dark:hover:bg-orange-950/30"
                     href={getLinkHref(link)}
-                    target={isExternalLink(link.href) ? '_blank' : undefined}
-                    rel={isExternalLink(link.href) ? 'external noopener noreferrer' : undefined}
-                    onclick={closeMenu}
-                  >{link.label}</a>
+                    target={isExternalLink(link.href) ? "_blank" : undefined}
+                    rel={isExternalLink(link.href) ? "external noopener noreferrer" : undefined}
+                    onclick={closeMenu}>{link.label}</a
+                  >
                 {/each}
               </div>
             {/if}
@@ -153,36 +166,41 @@
           <a
             class="flex min-h-11 items-center rounded-md px-3 hover:bg-orange-50 dark:hover:bg-orange-950/30"
             href={getLinkHref(item)}
-            target={isExternalLink(item.href) ? '_blank' : undefined}
-            rel={isExternalLink(item.href) ? 'external noopener noreferrer' : undefined}
-            onclick={closeMenu}
-          >{item.label}</a>
+            target={isExternalLink(item.href) ? "_blank" : undefined}
+            rel={isExternalLink(item.href) ? "external noopener noreferrer" : undefined}
+            onclick={closeMenu}>{item.label}</a
+          >
         {/if}
       {/each}
     </nav>
     <div class="ml-auto flex space-x-0.5 pl-4">
-        <a
-          class="grid size-9 place-items-center rounded-md text-zinc-600 hover:text-zinc-950 dark:text-slate-300 dark:hover:text-white"
-          href="https://github.com/TASA-Ed"
-          target="_blank"
-          rel="external noopener noreferrer"
-          aria-label="TASA-Ed GitHub"
-        >
-          <SiGithub title="TASA-Ed GitHub" class="size-5" aria-hidden="true" />
-        </a>
-        <a
-          class="grid size-9 place-items-center rounded-md text-zinc-600 hover:text-zinc-950 dark:text-slate-300 dark:hover:text-white"
-          href="https://qm.qq.com/q/nC2N5Y1UX0"
-          target="_blank"
-          rel="external noopener noreferrer"
-          aria-label="TASA-Ed QQ 交流群"
-        >
-          <SiQq title="TASA-Ed QQ 交流群" class="size-5" aria-hidden="true" />
-        </a>
+      <a
+        class="grid size-9 place-items-center rounded-md text-zinc-600 hover:text-zinc-950 dark:text-slate-300 dark:hover:text-white"
+        href="https://github.com/TASA-Ed"
+        target="_blank"
+        rel="external noopener noreferrer"
+        aria-label="TASA-Ed GitHub"
+      >
+        <SiGithub title="TASA-Ed GitHub" class="size-5" aria-hidden="true" />
+      </a>
+      <a
+        class="grid size-9 place-items-center rounded-md text-zinc-600 hover:text-zinc-950 dark:text-slate-300 dark:hover:text-white"
+        href="https://qm.qq.com/q/nC2N5Y1UX0"
+        target="_blank"
+        rel="external noopener noreferrer"
+        aria-label="TASA-Ed QQ 交流群"
+      >
+        <SiQq title="TASA-Ed QQ 交流群" class="size-5" aria-hidden="true" />
+      </a>
     </div>
   </div>
 </header>
 
 {#if isMenuOpen}
-  <button aria-label="关闭菜单" tabindex="-1" class="fixed inset-0 z-40 bg-black/20 md:hidden" onclick={closeMenu}></button>
+  <button
+    aria-label="关闭菜单"
+    tabindex="-1"
+    class="fixed inset-0 z-40 bg-black/20 md:hidden"
+    onclick={closeMenu}
+  ></button>
 {/if}

@@ -6,7 +6,7 @@
   import Download from "@lucide/svelte/icons/download";
   import File from "@lucide/svelte/icons/file";
   import FileDigit from "@lucide/svelte/icons/file-digit";
-  import SiGithub from '@icons-pack/svelte-simple-icons/icons/SiGithub';
+  import SiGithub from "@icons-pack/svelte-simple-icons/icons/SiGithub";
   import type { DownloadGroup } from "#lib";
 
   const groups: DownloadGroup[] = [
@@ -209,18 +209,33 @@
       <div class="section-heading"><h2 id={group.id}>{group.title}</h2></div>
       <ul class="divide-y divide-zinc-200 dark:divide-slate-800">
         {#each group.items as item (item.id)}
-          <li class="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-5 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_18rem_auto] lg:py-10">
+          <li
+            class="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-5 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_18rem_auto] lg:py-10"
+          >
             <div class="flex min-w-0 items-start gap-4 max-sm:col-span-2">
-              <svelte:component this={item.icon} class="mt-1 size-6 shrink-0 text-orange-600 dark:text-orange-400" aria-hidden="true" />
+              <svelte:component
+                this={item.icon}
+                title={item.title}
+                class="mt-1 size-6 shrink-0 text-orange-600 dark:text-orange-400"
+                aria-hidden="true"
+              />
               <div class="space-y-2 wrap-anywhere">
                 <h3 class="text-lg font-semibold">{item.title}</h3>
-                <p class="text-sm leading-6 text-zinc-600 dark:text-slate-300">{item.description}</p>
+                <p class="text-sm leading-6 text-zinc-600 dark:text-slate-300">
+                  {item.description}
+                </p>
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-zinc-600 sm:max-lg:col-start-1 lg:justify-end dark:text-slate-300">
-              <time class="flex items-center gap-2" datetime={item.date}><Calendar class="size-4" aria-hidden="true" />{item.date}</time>
+            <div
+              class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-zinc-600 sm:max-lg:col-start-1 lg:justify-end dark:text-slate-300"
+            >
+              <time class="flex items-center gap-2" datetime={item.date}
+                ><Calendar class="size-4" aria-hidden="true" />{item.date}</time
+              >
               {#if item.size}
-                <span class="flex items-center gap-2"><File class="size-4" aria-hidden="true" />{item.size}</span>
+                <span class="flex items-center gap-2"
+                  ><File class="size-4" aria-hidden="true" />{item.size}</span
+                >
               {/if}
             </div>
             <a

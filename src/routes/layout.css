@@ -66,7 +66,8 @@ html {
     @apply text-sm text-zinc-600 dark:text-slate-400;
   }
 
-  .section-heading a, .text-link {
+  .section-heading a,
+  .text-link {
     @apply font-medium text-orange-700 underline decoration-orange-300 underline-offset-4 hover:decoration-current dark:text-orange-400 dark:decoration-orange-800;
   }
 
@@ -97,10 +98,7 @@ html {
 }
 
 body {
-  font-family:
-    system-ui,
-    -apple-system,
-    sans-serif;
+  font-family: system-ui, -apple-system, sans-serif;
 }
 
 h1,
@@ -109,10 +107,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family:
-    system-ui,
-    -apple-system,
-    sans-serif;
+  font-family: system-ui, -apple-system, sans-serif;
 }
 
 footer {

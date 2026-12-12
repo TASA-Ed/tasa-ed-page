@@ -3,8 +3,8 @@
   import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
   import ArrowDown from "@lucide/svelte/icons/arrow-down";
   import Mail from "@lucide/svelte/icons/mail";
-  import SiGithub from '@icons-pack/svelte-simple-icons/icons/SiGithub';
-  import SiQq from '@icons-pack/svelte-simple-icons/icons/SiQq';
+  import SiGithub from "@icons-pack/svelte-simple-icons/icons/SiGithub";
+  import SiQq from "@icons-pack/svelte-simple-icons/icons/SiQq";
   import type { Project, SocialLink } from "#lib";
   import { isExternalLink } from "#lib/utils.ts";
 
@@ -41,31 +41,34 @@
       href: "https://github.com/TASA-Ed/scp25d",
       description: "TASA-Ed 工作室的第一个项目，一款 SCP 基金会题材游戏。",
       tags: ["游戏", "SCP 基金会"],
-      headline: "工作室的起点。",
+      headline: "工作室的起点。"
     },
     {
       id: "project-2",
       title: "历史时代2：DE - LLM Playing Agent",
       href: "https://github.com/TASA-Ed/aoh2de-llm-playing-agent",
-      description: "让 LLM 游玩 历史时代2：DE。LLM Playing 的 Agent 端，可以对接 LLM Playing 服务端，然后研究 AI 在策略游戏中的应用。",
+      description:
+        "让 LLM 游玩 历史时代2：DE。LLM Playing 的 Agent 端，可以对接 LLM Playing 服务端，然后研究 AI 在策略游戏中的应用。",
       tags: ["应用", "AI", "Agent"],
-      headline: "让 LLM 游玩 历史时代2：DE。（Agent 端）",
+      headline: "让 LLM 游玩 历史时代2：DE。（Agent 端）"
     },
     {
       id: "project-3",
       title: "NanoYunhu",
       href: "https://github.com/TASA-Ed/nanoyunhu",
-      description: "Nanoyunhu，无头云湖。使用 TypeScript 实现的云湖聊天软件协议端，提供 Satori 协议接入与插件支持。",
+      description:
+        "Nanoyunhu，无头云湖。使用 TypeScript 实现的云湖聊天软件协议端，提供 Satori 协议接入与插件支持。",
       tags: ["应用", "协议端"],
-      headline: "Nanoyunhu，无头云湖。",
+      headline: "Nanoyunhu，无头云湖。"
     },
     {
       id: "project-4",
       title: "站点：凛冬",
       href: "https://store.steampowered.com/app/3629270",
-      description: "《站点：凛冬》是由 NextEpoch 工作室开发的一款多人探索硬核射击游戏。TASA-Ed 负责运营部分。",
+      description:
+        "《站点：凛冬》是由 NextEpoch 工作室开发的一款多人探索硬核射击游戏。TASA-Ed 负责运营部分。",
       tags: ["游戏", "SCP 基金会"],
-      headline: "一场风暴席卷神州大地 洁白的雪，与记忆一同洒落...",
+      headline: "一场风暴席卷神州大地 洁白的雪，与记忆一同洒落..."
     }
   ] satisfies (Project & {
     headline: string;
@@ -107,24 +110,34 @@
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const revealed = new WeakSet<Element>();
     const animations = new Set<Animation>();
-    const revealObserver = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting || revealed.has(entry.target)) continue;
-        revealed.add(entry.target);
-        if (motion.matches) continue;
-        const animation = entry.target.animate(
-          [{ opacity: 0, transform: "translateY(32px)" }, { opacity: 1, transform: "translateY(0)" }],
-          { duration: 700, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
-        );
-        animations.add(animation);
-        animation.onfinish = () => animations.delete(animation);
-      }
-    }, { threshold: 0.1 });
-    const activeObserver = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) activeProject = Number((entry.target as HTMLElement).dataset.index);
-      }
-    }, { rootMargin: "-20% 0px -55% 0px" });
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting || revealed.has(entry.target)) continue;
+          revealed.add(entry.target);
+          if (motion.matches) continue;
+          const animation = entry.target.animate(
+            [
+              { opacity: 0, transform: "translateY(32px)" },
+              { opacity: 1, transform: "translateY(0)" }
+            ],
+            { duration: 700, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+          );
+          animations.add(animation);
+          animation.onfinish = () => animations.delete(animation);
+        }
+      },
+      { threshold: 0.1 }
+    );
+    const activeObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting)
+            activeProject = Number((entry.target as HTMLElement).dataset.index);
+        }
+      },
+      { rootMargin: "-20% 0px -55% 0px" }
+    );
     const stopAnimations = () => {
       if (motion.matches) {
         for (const animation of animations) animation.cancel();
@@ -156,10 +169,14 @@
   <section class="hero lg:py-28">
     <h1 class="text-[clamp(2rem,6vw,5rem)]">TASA-Ed <span>工作室</span></h1>
     <p class="hero-intro">
-      由德二吹风机创立，专注于自媒体、软件与游戏开发、网站建设。<br class="hidden sm:block" />我们喜欢开源，也希望所做的作品能被他人采用！
+      由德二吹风机创立，专注于自媒体、软件与游戏开发、网站建设。<br
+        class="hidden sm:block"
+      />我们喜欢开源，也希望所做的作品能被他人采用！
     </p>
     <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a class="action primary" href="#work">探索项目 <ArrowDown class="size-4" aria-hidden="true" /></a>
+      <a class="action primary" href="#work"
+        >探索项目 <ArrowDown class="size-4" aria-hidden="true" /></a
+      >
       <a class="action" href="#contact">联系我们 <Mail class="size-4" aria-hidden="true" /></a>
     </div>
   </section>
@@ -167,10 +184,25 @@
   <section id="work" bind:this={workSection} aria-labelledby="work-title">
     <div class="section-heading">
       <h2 id="work-title">精选项目</h2>
-      <p>更多项目请查看 <a href="https://github.com/TASA-Ed" target="_blank" rel="external noopener noreferrer">GitHub</a> 或 <a href="https://wiki.tasaed.top/wiki/tasaed.html" target="_blank" rel="external noopener noreferrer">Wiki</a>。</p>
+      <p>
+        更多项目请查看 <a
+          href="https://github.com/TASA-Ed"
+          target="_blank"
+          rel="external noopener noreferrer">GitHub</a
+        >
+        或
+        <a
+          href="https://wiki.tasaed.top/wiki/tasaed.html"
+          target="_blank"
+          rel="external noopener noreferrer">Wiki</a
+        >。
+      </p>
     </div>
     <div class="lg:grid lg:grid-cols-[22%_1fr]">
-      <nav aria-label="精选项目索引" class="hidden border-r border-zinc-200 lg:block dark:border-slate-800">
+      <nav
+        aria-label="精选项目索引"
+        class="hidden border-r border-zinc-200 lg:block dark:border-slate-800"
+      >
         <div class="sticky top-(--header-height) py-6">
           {#each projects as project, index (project.id)}
             <a
@@ -186,9 +218,15 @@
       </nav>
       <div class="min-w-0 divide-y divide-zinc-200 dark:divide-slate-800">
         {#each projects as project, index (project.id)}
-          <article id={project.id} data-index={index} class="project-card grid gap-5 px-4 py-8 sm:px-6 md:grid-cols-2 md:gap-10 lg:p-10">
+          <article
+            id={project.id}
+            data-index={index}
+            class="project-card grid gap-5 px-4 py-8 sm:px-6 md:grid-cols-2 md:gap-10 lg:p-10"
+          >
             <div>
-              <h3 class="text-2xl leading-snug font-semibold tracking-tight lg:text-3xl">{project.title}</h3>
+              <h3 class="text-2xl leading-snug font-semibold tracking-tight lg:text-3xl">
+                {project.title}
+              </h3>
               <p class="mt-3 leading-7 text-zinc-600 dark:text-slate-300">{project.headline}</p>
               <div class="mt-5 flex flex-wrap gap-2 text-xs text-zinc-600 dark:text-slate-300">
                 {#each project.tags as tag (tag)}
@@ -197,8 +235,16 @@
               </div>
             </div>
             <div class="flex flex-col items-start justify-between gap-6">
-              <p class="max-w-lg leading-7 text-zinc-600 dark:text-slate-300">{project.description}</p>
-              <a class="action" href={project.href} target="_blank" rel="external noopener noreferrer" aria-label={`查看 ${project.title} 项目`}>
+              <p class="max-w-lg leading-7 text-zinc-600 dark:text-slate-300">
+                {project.description}
+              </p>
+              <a
+                class="action"
+                href={project.href}
+                target="_blank"
+                rel="external noopener noreferrer"
+                aria-label={`查看 ${project.title} 项目`}
+              >
                 查看项目 <ArrowUpRight class="size-4" aria-hidden="true" />
               </a>
             </div>
@@ -212,12 +258,20 @@
     <div class="section-heading py-12 sm:py-16">
       <h2 id="community-title">内容与社区</h2>
     </div>
-    <div class="grid divide-y divide-zinc-200 md:grid-cols-3 md:divide-x md:divide-y-0 dark:divide-slate-800">
+    <div
+      class="grid divide-y divide-zinc-200 md:grid-cols-3 md:divide-x md:divide-y-0 dark:divide-slate-800"
+    >
       {#each resources as resource (resource.id)}
-        <a class="px-6 py-16 transition-colors hover:bg-zinc-50 sm:px-8 md:py-24 dark:hover:bg-slate-900" href={resource.href} target="_blank" rel="external noopener noreferrer">
+        <a
+          class="px-6 py-16 transition-colors hover:bg-zinc-50 sm:px-8 md:py-24 dark:hover:bg-slate-900"
+          href={resource.href}
+          target="_blank"
+          rel="external noopener noreferrer"
+        >
           <p class="text-xs text-zinc-600 dark:text-slate-400">{resource.tags[0]}</p>
           <h3 class="mt-4 flex items-center justify-between gap-3 text-xl font-semibold">
-            {resource.title} <ArrowUpRight class="size-5" aria-hidden="true" />
+            {resource.title}
+            <ArrowUpRight class="size-5" aria-hidden="true" />
           </h3>
           <p class="mt-3 leading-7 text-zinc-600 dark:text-slate-300">{resource.description}</p>
         </a>
@@ -231,7 +285,8 @@
           喜欢开源吗？<span class="text-orange-600 dark:text-orange-400">一起参与吧！</span>
         </h3>
         <p class="leading-7 text-zinc-600 dark:text-slate-300">
-          在 GitHub 查看我们所有的开源项目。遇到问题可以在对应的仓库提交 Issue，也欢迎通过 PR 改进项目。不过参与前请先阅读项目的许可证与贡献说明！
+          在 GitHub 查看我们所有的开源项目。遇到问题可以在对应的仓库提交 Issue，也欢迎通过 PR
+          改进项目。不过参与前请先阅读项目的许可证与贡献说明！
         </p>
       </div>
       <a
@@ -245,12 +300,23 @@
     </div>
   </section>
 
-  <section id="contact" aria-labelledby="contact-title" class="grid divide-y divide-zinc-200 md:grid-cols-2 md:divide-x md:divide-y-0 dark:divide-slate-800">
-    <div class="contact-intro flex flex-col justify-center px-6 py-14 sm:px-8 md:py-20 lg:px-12 lg:py-24">
-      <h2 id="contact-title" class="text-4xl leading-tight font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+  <section
+    id="contact"
+    aria-labelledby="contact-title"
+    class="grid divide-y divide-zinc-200 md:grid-cols-2 md:divide-x md:divide-y-0 dark:divide-slate-800"
+  >
+    <div
+      class="contact-intro flex flex-col justify-center px-6 py-14 sm:px-8 md:py-20 lg:px-12 lg:py-24"
+    >
+      <h2
+        id="contact-title"
+        class="text-4xl leading-tight font-semibold tracking-tight sm:text-5xl lg:text-6xl"
+      >
         联系<span class="text-orange-600 dark:text-orange-400">我们</span>
       </h2>
-      <p class="mt-5 max-w-md text-pretty leading-7 text-zinc-600 sm:text-lg sm:leading-8 dark:text-slate-300">
+      <p
+        class="mt-5 max-w-md text-pretty leading-7 text-zinc-600 sm:text-lg sm:leading-8 dark:text-slate-300"
+      >
         想要与我们交流技术想法或合作吗？可以通过邮件、GitHub 或 QQ 群来联系我们！
       </p>
     </div>
@@ -265,9 +331,16 @@
             rel={external ? "external noopener noreferrer" : undefined}
             aria-label={`${link.label}: ${link.display}`}
           >
-            <link.icon title={link.label} class="size-5 shrink-0 text-orange-600 lg:size-6 dark:text-orange-400" aria-hidden="true" />
+            <link.icon
+              title={link.label}
+              class="size-5 shrink-0 text-orange-600 lg:size-6 dark:text-orange-400"
+              aria-hidden="true"
+            />
             <span class="min-w-0">
-              <span class="block text-xs font-medium tracking-wide text-zinc-600 dark:text-slate-400">{link.label}</span>
+              <span
+                class="block text-xs font-medium tracking-wide text-zinc-600 dark:text-slate-400"
+                >{link.label}</span
+              >
               <span
                 class="mt-0.5 block break-all font-mono text-base font-medium tracking-tight text-zinc-950 transition-colors group-hover:text-orange-700 motion-reduce:transition-none sm:text-lg lg:text-xl dark:text-slate-100 dark:group-hover:text-orange-400"
               >

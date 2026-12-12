@@ -3,7 +3,7 @@
   import { asset } from "$app/paths";
   import SiteFooter from "#lib/components/SiteFooter.svelte";
   import SiteHeader from "#lib/components/SiteHeader.svelte";
-  import { onNavigate } from '$app/navigation';
+  import { onNavigate } from "$app/navigation";
 
   onNavigate((navigation) => {
     if (!document.startViewTransition) return;
