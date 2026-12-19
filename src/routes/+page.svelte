@@ -3,6 +3,7 @@
   import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
   import ArrowDown from "@lucide/svelte/icons/arrow-down";
   import Mail from "@lucide/svelte/icons/mail";
+  import X from "@lucide/svelte/icons/x";
   import SiGithub from "@icons-pack/svelte-simple-icons/icons/SiGithub";
   import SiQq from "@icons-pack/svelte-simple-icons/icons/SiQq";
   import type { Project, SocialLink } from "#lib";
@@ -102,10 +103,27 @@
     "TASA-Ed 工作室由德二吹风机创立，成立于 2020 年 12 月 20 日。从 SCP 2.5D 到开源软件、游戏 AI 与社区文档，我们希望做出能被他人采用的作品。";
   const title = "TASA-Ed 官网 - TASA-Ed 工作室";
 
+  const bannerStorageKey = "tasa-ed-6th-anniversary-banner-dismissed";
   let workSection: HTMLElement;
   let activeProject = $state(0);
+  let isAnniversaryBannerDismissed = $state(false);
+
+  function dismissAnniversaryBanner(): void {
+    isAnniversaryBannerDismissed = true;
+    document.documentElement.dataset.anniversaryBannerDismissed = "1";
+    try {
+      localStorage.setItem(bannerStorageKey, "1");
+    } catch {
+      // Ignore storage errors (e.g. private mode or disabled storage)
+    }
+  }
 
   onMount(() => {
+    try {
+      isAnniversaryBannerDismissed = localStorage.getItem(bannerStorageKey) === "1";
+    } catch {
+      isAnniversaryBannerDismissed = false;
+    }
     const cards = workSection.querySelectorAll<HTMLElement>(".project-card");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const revealed = new WeakSet<Element>();
@@ -163,9 +181,32 @@
   <meta name="description" content={desc} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={desc} />
+  <script>
+    try {
+      if (localStorage.getItem("tasa-ed-6th-anniversary-banner-dismissed") === "1") {
+        document.documentElement.dataset.anniversaryBannerDismissed = "1";
+      }
+    } catch {}
+  </script>
 </svelte:head>
 
 <div class="site-frame page-sections">
+  {#if !isAnniversaryBannerDismissed}
+    <aside
+      aria-label="周年庆公告"
+      class="relative flex items-center justify-center bg-orange-50 px-12 py-2.5 text-center text-sm font-medium text-orange-950 in-data-[anniversary-banner-dismissed=1]:hidden dark:bg-orange-950/35 dark:text-orange-200"
+    >
+      <p>🎉🎉🎉 TASA-Ed 工作室 <span lang="en">6th Anniversary!</span></p>
+      <button
+        type="button"
+        class="absolute right-2 grid size-8 cursor-pointer place-items-center rounded-md text-orange-900 hover:bg-orange-200/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 dark:text-orange-200 dark:hover:bg-orange-900/50 dark:focus-visible:outline-orange-400"
+        aria-label="关闭横幅"
+        onclick={dismissAnniversaryBanner}
+      >
+        <X class="size-4" aria-hidden="true" />
+      </button>
+    </aside>
+  {/if}
   <section class="hero lg:py-28">
     <h1 class="text-[clamp(2rem,6vw,5rem)]">TASA-Ed <span>工作室</span></h1>
     <p class="hero-intro">
