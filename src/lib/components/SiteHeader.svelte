@@ -112,8 +112,10 @@
     <nav
       id="main-nav"
       aria-label="主导航"
-      class:hidden={!isMenuOpen}
-      class="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header-height))] overflow-y-auto border-y border-zinc-200 bg-white px-4 py-2 text-sm font-medium md:static md:ml-10 md:flex md:h-full md:max-h-none md:items-center md:gap-3 md:overflow-visible md:border-0 md:p-0 dark:border-slate-800 dark:bg-slate-950"
+      class={[
+        "absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header-height))] overflow-y-auto border-y border-zinc-200 bg-white px-4 py-2 text-sm font-medium md:static md:ml-10 md:flex md:h-full md:max-h-none md:items-center md:gap-3 md:overflow-visible md:border-0 md:p-0 dark:border-slate-800 dark:bg-slate-950",
+        !isMenuOpen && "hidden"
+      ]}
     >
       {#each navLinks as item (item.label)}
         {#if isNavGroup(item)}

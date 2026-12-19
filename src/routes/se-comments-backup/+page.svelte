@@ -127,8 +127,10 @@
         >
       </div>
       <div
-        class="mt-3 leading-7 text-zinc-700 dark:text-slate-300 [&_a]:underline [&_pre]:overflow-auto"
-        class:text-sm={reply}
+        class={[
+          "mt-3 leading-7 text-zinc-700 dark:text-slate-300 [&_a]:underline [&_pre]:overflow-auto",
+          reply && "text-sm"
+        ]}
       >
         {@html trusted(comment.comment)}
       </div>

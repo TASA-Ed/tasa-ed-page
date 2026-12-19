@@ -213,8 +213,7 @@
             class="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-5 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_18rem_auto] lg:py-10"
           >
             <div class="flex min-w-0 items-start gap-4 max-sm:col-span-2">
-              <svelte:component
-                this={item.icon}
+              <item.icon
                 title={item.title}
                 class="mt-1 size-6 shrink-0 text-orange-600 dark:text-orange-400"
                 aria-hidden="true"

@@ -322,7 +322,7 @@
     </div>
     <ul class="grid divide-y divide-zinc-200 dark:divide-slate-800">
       {#each socialLinks as link (link.id)}
-        {@const external = isExternalLink(link.href)}
+        {const external = $derived(isExternalLink(link.href))}
         <li class="flex">
           <a
             class="group relative flex w-full items-center gap-4 px-6 py-7 transition-colors before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-orange-500 before:opacity-0 before:transition-opacity hover:bg-orange-50/70 hover:before:opacity-100 focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-orange-600 focus-visible:before:opacity-100 motion-reduce:transition-none motion-reduce:before:transition-none sm:px-8 sm:py-8 lg:gap-5 lg:px-12 lg:py-10 dark:hover:bg-orange-950/25 dark:focus-visible:outline-orange-400"
